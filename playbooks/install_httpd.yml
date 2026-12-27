@@ -27,8 +27,8 @@
           </head>
           <body>
             <h1>Apache HTTPD deployed through Ansible CI/CD</h1>
-            <p>Deployment managed by GitHub Actions and AWX.</p>
-            <p>Git Actions managed by yogesh in sindhu server.</p>
+            <h2>Git Actions managed by yogesh in sindhu server.</h2>
+            <p>Using Git Actions the deployment got successfull</p>
           </body>
           </html>
         dest: /var/www/html/index.html
