@@ -71,7 +71,7 @@ jobs:
         env:
           AWX_URL: ${{ secrets.AWX_URL }}
           AWX_TOKEN: ${{ secrets.AWX_TOKEN }}
-          AWX_LVM_JOB_TEMPLATE_ID: ${{ secrets.AWX_LVM_JOB_TEMPLATE_ID }}
+          AWX_JOB_TEMPLATE_ID: ${{ secrets.AWX_JOB_TEMPLATE_ID }}
           AWX_CA_CERT: ${{ secrets.AWX_CA_CERT }}
         run: |
           set -euo pipefail
