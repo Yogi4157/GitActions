@@ -26,7 +26,7 @@
         name: "{{ dev_group }}"
         state: present
 
-    - name: Create developer user accounts with locked passwords
+    - name: Create developer user accounts with initial password
       ansible.builtin.user:
         name: "{{ item.name }}"
         comment: "{{ item.comment | default(item.name) }}"
@@ -34,8 +34,11 @@
         shell: "{{ dev_default_shell }}"
         home: "{{ dev_home_dir_base }}/{{ item.name }}"
         create_home: true
-        password_lock: true
+        password: "{{ dev_default_password_hash }}"
+        password_lock: false
+        update_password: always
         state: present
+      no_log: true
       loop: "{{ dev_users }}"
       loop_control:
         label: "{{ item.name }}"
