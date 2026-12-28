@@ -1,0 +1,28 @@
+---
+- name: Test Linux target connectivity and privilege escalation
+  hosts: "{{ lifecycle_target_hosts | default('sindhu') }}"
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Display target hostname
+      ansible.builtin.debug:
+        msg: "Connected successfully to {{ inventory_hostname }}"
+
+    - name: Display target OS distribution
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+
+    - name: Verify sudo escalation returns root UID
+      ansible.builtin.command:
+        cmd: id -u
+      register: sudo_result
+      changed_when: false
+      check_mode: false
+
+    - name: Confirm root privileges
+      ansible.builtin.assert:
+        that:
+          - sudo_result.stdout | trim == "0"
+        fail_msg: "Privilege escalation did not result in root (got UID {{ sudo_result.stdout | trim }})."
+        success_msg: "Privilege escalation successful on {{ inventory_hostname }}."
